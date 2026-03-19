@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProposalForge Lab</title>
+    <meta
+      name="description"
+      content="ProposalForge Lab turns a rough client brief into three proposal tracks, delivery boundaries, payment timing, and a client-ready summary."
+    />
+    <meta property="og:title" content="ProposalForge Lab" />
+    <meta
+      property="og:description"
+      content="Shape sharper service proposals with better anchoring and cleaner delivery language."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero-main">
+          <p class="eyebrow">Proposal framing tool</p>
+          <h1>ProposalForge Lab</h1>
+          <p class="lead">
+            Turn a messy inbound request into three proposal tracks, clearer
+            scope language, and a client-ready offer summary without rebuilding
+            the proposal from scratch every time.
+          </p>
+        </section>
+        <aside class="hero-side">
+          <p class="eyebrow">Useful for</p>
+          <ul>
+            <li>Freelancers converting discovery calls into quotes</li>
+            <li>Studios packaging delivery into clearer proposals</li>
+            <li>Operators selling scoped services faster</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Proposal Inputs</h2>
+            <p>Define the project shape, commercial context, timeline, and proof level.</p>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Project type</span>
+              <select id="projectType">
+                <option value="website refresh">Website refresh</option>
+                <option value="launch sprint">Launch sprint</option>
+                <option value="growth audit">Growth audit</option>
+                <option value="automation build">Automation build</option>
+                <option value="conversion package">Conversion package</option>
+                <option value="retainer kickoff">Retainer kickoff</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Primary goal</span>
+              <select id="goalType">
+                <option value="more qualified demand">More qualified demand</option>
+                <option value="faster launch">Faster launch</option>
+                <option value="clearer messaging">Clearer messaging</option>
+                <option value="less manual work">Less manual work</option>
+                <option value="better conversion">Better conversion</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Baseline rate (USD)</span>
+              <input id="baseRate" type="number" min="25" max="1200" step="5" value="145" />
+            </label>
+
+            <label class="field">
+              <span>Expected hours</span>
+              <input id="hours" type="number" min="4" max="320" step="1" value="26" />
+            </label>
+
+            <label class="field">
+              <span>Timeline pressure</span>
+              <select id="timeline">
+                <option value="normal">Normal</option>
+                <option value="tight">Tight</option>
+                <option value="rush">Rush</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Proof level</span>
+              <input id="proofLevel" type="range" min="1" max="5" step="1" value="3" />
+              <strong id="proofValue">3 / 5</strong>
+            </label>
+
+            <label class="field">
+              <span>Decision risk</span>
+              <select id="riskLevel">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Revision rounds</span>
+              <select id="revisions">
+                <option value="1">1 round</option>
+                <option value="2" selected>2 rounds</option>
+                <option value="3">3 rounds</option>
+                <option value="4">4 rounds</option>
+              </select>
+            </label>
+
+            <label class="field field-wide">
+              <span>Client objective</span>
+              <textarea id="objective" rows="4">Clarify the offer, reduce delays, and move the client toward a cleaner decision with faster execution.</textarea>
+            </label>
+
+            <label class="field field-wide">
+              <span>Planned deliverables</span>
+              <textarea id="deliverables" rows="4">Discovery review, strategic framing, build execution, QA pass, launch handoff</textarea>
+            </label>
+          </div>
+
+          <fieldset class="stack">
+            <legend>Proposal layers</legend>
+            <label><input type="checkbox" value="stakeholder walkthrough" checked /> Stakeholder walkthrough</label>
+            <label><input type="checkbox" value="analytics review" checked /> Analytics review</label>
+            <label><input type="checkbox" value="priority support" checked /> Priority support</label>
+            <label><input type="checkbox" value="team enablement" /> Team enablement</label>
+            <label><input type="checkbox" value="30-day support window" /> 30-day support window</label>
+            <label><input type="checkbox" value="implementation fast lane" /> Implementation fast lane</label>
+          </fieldset>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Proposal Output</h2>
+            <p>Anchor with range, frame the middle proposal, and keep premium access expensive.</p>
+          </div>
+
+          <div class="tier-grid">
+            <article class="tier">
+              <p class="tier-label">Lean</p>
+              <strong id="leanPrice">$0</strong>
+              <span id="leanMeta"></span>
+            </article>
+            <article class="tier tier-featured">
+              <p class="tier-label">Recommended</p>
+              <strong id="recommendedPrice">$0</strong>
+              <span id="recommendedMeta"></span>
+            </article>
+            <article class="tier">
+              <p class="tier-label">Expanded</p>
+              <strong id="expandedPrice">$0</strong>
+              <span id="expandedMeta"></span>
+            </article>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <h3>Scope Boundary</h3>
+              <p id="scopeBoundary"></p>
+            </article>
+            <article class="card">
+              <h3>Payment Rhythm</h3>
+              <p id="paymentRhythm"></p>
+            </article>
+            <article class="card">
+              <h3>Risk Note</h3>
+              <p id="riskNote"></p>
+            </article>
+            <article class="card">
+              <h3>Expansion Note</h3>
+              <p id="expansionNote"></p>
+            </article>
+            <article class="card card-large">
+              <div class="card-head">
+                <h3>Client-Ready Proposal Summary</h3>
+                <button id="copySummary" type="button">Copy</button>
+              </div>
+              <textarea id="clientSummary" rows="10" readonly></textarea>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          <p class="eyebrow">Crypto payment address</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" type="button">Copy Wallet</button>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
